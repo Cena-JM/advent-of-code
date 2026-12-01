@@ -10,4 +10,10 @@ RSpec.describe Year2026::Day01 do
       expect(described_class.new(example).part1).to eq 186_276
     end
   end
+
+  describe "#part2" do
+    it "multiplies the three least common IDs" do
+      expect(described_class.new(example).part2).to eq 193_050
+    end
+  end
 end

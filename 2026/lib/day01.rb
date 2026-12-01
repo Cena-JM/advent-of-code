@@ -16,6 +16,10 @@ module Year2026
       most_common(3).inject(:*)
     end
 
+    def part2
+      least_common(3).inject(:*)
+    end
+
     private
 
     attr_reader :ids
@@ -29,7 +33,17 @@ module Year2026
             .first(count)
             .map(&:first)
     end
+
+    def least_common(count)
+      counts.sort_by { |id, times| [times, id] }
+            .first(count)
+            .map(&:first)
+    end
   end
 end
 
-puts "Part 1: #{Year2026::Day01.from_file.part1}" if $PROGRAM_NAME == __FILE__
+if $PROGRAM_NAME == __FILE__
+  day = Year2026::Day01.from_file
+  puts "Part 1: #{day.part1}"
+  puts "Part 2: #{day.part2}"
+end
